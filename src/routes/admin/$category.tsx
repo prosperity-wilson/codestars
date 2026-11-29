@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { getCategory, statusLabel, type Category } from "@/lib/admin/categories";
-import { listRows, logActivity, updateRow, type Row } from "@/lib/admin/db";
+import { getRow, listRows, logActivity, updateRow, type Row } from "@/lib/admin/db";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { AidDocuments } from "@/components/admin/AidDocuments";
@@ -44,7 +44,9 @@ function CategoryPage() {
   const all = useQuery({ queryKey: ["admin", c.key, "", ""], queryFn: () => listRows(c), enabled: !!c.filterKey });
   const filterKey = c.filterKey;
   const subOptions = filterKey ? [...new Set((all.data ?? []).map((r) => r[filterKey] as string | null).filter(Boolean) as string[])].sort() : [];
-  const selected = q.data?.find((r) => r.id === search.id) ?? all.data?.find((r) => r.id === search.id);
+  // Keep the open record readable even when its new status leaves the active filter.
+  const detail = useQuery({ queryKey: ["admin", c.key, "record", search.id], queryFn: () => getRow(c, search.id ?? ""), enabled: !!search.id });
+  const selected = detail.data ?? q.data?.find((r) => r.id === search.id) ?? all.data?.find((r) => r.id === search.id);
   const set = (patch: { [K in keyof Search]?: string | undefined }) => navigate({ search: (prev) => { const n: Record<string, string | undefined> = { ...prev, ...patch }; Object.keys(n).forEach((k) => { if (!n[k]) delete n[k]; }); return n as Search; } });
 
   return (
@@ -87,7 +89,7 @@ function CategoryPage() {
 
       <Sheet open={!!search.id} onOpenChange={(o) => !o && set({ id: undefined })}>
         <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
-          {search.id && !selected && (q.isLoading ? <p className="mt-10 text-sm text-muted-foreground">Loading…</p> : <p className="mt-10 text-sm text-muted-foreground">Record not found.</p>)}
+          {search.id && !selected && (detail.isLoading ? <p className="mt-10 text-sm text-muted-foreground">Loading…</p> : detail.isError ? <p role="alert" className="mt-10 text-sm text-primary">Couldn't load this record: {detail.error.message}</p> : <p className="mt-10 text-sm text-muted-foreground">Record not found.</p>)}
           {selected && <Detail key={selected.id} c={c} row={selected} />}
         </SheetContent>
       </Sheet>

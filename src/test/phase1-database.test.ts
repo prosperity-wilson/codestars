@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 // All rows and identities in this file exist only inside an isolated memory database.
-const migration = (name: string) => readFileSync(new URL(`../../supabase/migrations/${name}`, import.meta.url), "utf8");
+const migration = (name: string) => readFileSync(`supabase/migrations/${name}`, "utf8");
 const db = new PGlite();
 const adminId = randomUUID();
 const userId = randomUUID();

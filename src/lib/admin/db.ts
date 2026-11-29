@@ -35,6 +35,12 @@ export async function logActivity(action: string, table: string, recordId: strin
   if (error) console.error("Activity log failed", error.message);
 }
 
+export async function getRow(c: Category, id: string): Promise<Row | null> {
+  const { data, error } = await db.from(c.table).select("*").eq("id", id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data as Row | null;
+}
+
 export async function updateRow(c: Category, row: Row, patch: { status?: string; admin_notes?: string | null }) {
   const { data, error } = await db.from(c.table).update(patch).eq("id", row.id).select("*").single();
   if (error) throw new Error(error.message);
