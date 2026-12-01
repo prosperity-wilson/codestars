@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] School: eight official courses at LRD 500 and standard registration without aid fields
+- [ ] Separate aid: all eight courses, assistance calculator, server-validated values, admin request details
+- [ ] School milestone: isolated regression tests and desktop/mobile verification
 - [x] Site structure: 18 pages, nav, footer, brand
 - [x] Add uploaded logo (header, home, favicon)
 - [x] Backend: tables, admin role, RLS, private documents storage, forms save to database
