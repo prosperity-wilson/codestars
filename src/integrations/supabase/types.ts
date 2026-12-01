@@ -202,14 +202,20 @@ export type Database = {
           admin_notes: string | null
           amount_awarded_lrd: number | null
           amount_requested_lrd: number | null
+          county: string | null
           created_at: string
           document_paths: string[]
           email: string
           essay: string
+          estimated_payment_lrd: number | null
           full_name: string
           household_situation: string | null
           id: string
+          phone: string | null
+          requested_assistance_percent: number | null
+          selected_course_slugs: string[] | null
           status: Database["public"]["Enums"]["aid_status"]
+          total_course_fees_lrd: number | null
           training_application_id: string | null
           updated_at: string
         }
@@ -217,14 +223,20 @@ export type Database = {
           admin_notes?: string | null
           amount_awarded_lrd?: number | null
           amount_requested_lrd?: number | null
+          county?: string | null
           created_at?: string
           document_paths?: string[]
           email: string
           essay: string
+          estimated_payment_lrd?: number | null
           full_name: string
           household_situation?: string | null
           id?: string
+          phone?: string | null
+          requested_assistance_percent?: number | null
+          selected_course_slugs?: string[] | null
           status?: Database["public"]["Enums"]["aid_status"]
+          total_course_fees_lrd?: number | null
           training_application_id?: string | null
           updated_at?: string
         }
@@ -232,14 +244,20 @@ export type Database = {
           admin_notes?: string | null
           amount_awarded_lrd?: number | null
           amount_requested_lrd?: number | null
+          county?: string | null
           created_at?: string
           document_paths?: string[]
           email?: string
           essay?: string
+          estimated_payment_lrd?: number | null
           full_name?: string
           household_situation?: string | null
           id?: string
+          phone?: string | null
+          requested_assistance_percent?: number | null
+          selected_course_slugs?: string[] | null
           status?: Database["public"]["Enums"]["aid_status"]
+          total_course_fees_lrd?: number | null
           training_application_id?: string | null
           updated_at?: string
         }

@@ -11,6 +11,7 @@ import { AidDocuments } from "@/components/admin/AidDocuments";
 import { PromotionPublication } from "@/components/admin/PromotionPublication";
 import { useServerFn } from "@tanstack/react-start";
 import { saveAidReview } from "@/lib/admin/workflows.functions";
+import { courseTitle, formatLrd } from "@/lib/school";
 import { parseAwardAmount } from "@/lib/phase1-rules";
 import { adminMetadata } from "@/lib/admin/metadata";
 
@@ -141,7 +142,9 @@ function Detail({ c, row }: { c: Category; row: Row }) {
           const v = row[f.key];
           let text: string;
           if (f.kind === "bool") text = v ? "Yes" : "No";
-          else if (f.kind === "money") text = v == null ? "—" : `L$ ${Number(v).toLocaleString()}`;
+          else if (f.kind === "money") text = v == null ? "—" : formatLrd(Number(v));
+          else if (f.kind === "courses") text = Array.isArray(v) && v.length ? v.map((slug) => courseTitle(String(slug))).join("; ") : "Not recorded (legacy application)";
+          else if (f.kind === "percent") text = v == null ? "Not recorded (legacy application)" : `${String(v)}%`;
           else if (f.kind === "list") text = Array.isArray(v) && v.length ? `${v.length} file(s) on record` : "None";
           else text = v == null || v === "" ? "—" : String(v);
           return (
@@ -160,7 +163,7 @@ function Detail({ c, row }: { c: Category; row: Row }) {
             {c.statuses.map((s) => <option key={s} value={s} disabled={c.key === "promotions" && s === "published" && row.status !== "published"}>{statusLabel(s)}</option>)}
           </select>
         </label>
-        {c.key === "financial-aid" && <label className="block text-sm">Amount awarded (LRD)
+        {c.key === "financial-aid" && <label className="block text-sm">Final approved award (LRD)
           <input type="number" min="0" step="0.01" value={award} onChange={(e) => setAward(e.target.value)} className="mt-1 w-full border border-input bg-card px-3 py-2" />
         </label>}
         {c.hasNotes && (

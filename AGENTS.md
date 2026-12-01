@@ -37,3 +37,6 @@ use the editor.
 - Publication uses a submission-scoped transaction and unique index; database triggers audit aid and promotion mutations atomically so failures cannot leave unaudited changes.
 - Aid uploads use the existing insert-only incoming folder and reuse completed upload paths on retry; signed document access checks attachment membership before issuing expiring links.
 - Database workflow tests run in isolated PostgreSQL-compatible memory databases, never with fabricated records in production.
+
+- School catalogue and calculator share src/lib/school.ts; the aid insert trigger independently enforces the approved fee and levels, so direct API writes cannot forge request totals. Update both fee definitions together when approved fees change.
+- FinancialAidForm composes SubmitForm and its existing private upload/retry workflow; request snapshots are immutable, while existing administrator award/status/notes updates remain audited.

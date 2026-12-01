@@ -8,7 +8,7 @@ export type CategoryKey =
   | "partnerships"
   | "contact";
 
-export type Field = { key: string; label: string; long?: boolean; kind?: "bool" | "money" | "list" };
+export type Field = { key: string; label: string; long?: boolean; kind?: "bool" | "money" | "list" | "courses" | "percent" };
 
 export type Category = {
   key: CategoryKey;
@@ -55,8 +55,13 @@ export const CATEGORIES: Category[] = [
     key: "financial-aid", label: "Financial-aid applications", table: "financial_aid_applications", statuses: E.aid_status,
     nameKey: "full_name", subtitleKey: "email", hasNotes: true,
     fields: [
-      { key: "email", label: "Email" }, { key: "amount_requested_lrd", label: "Amount requested", kind: "money" },
-      { key: "amount_awarded_lrd", label: "Amount awarded", kind: "money" },
+      { key: "email", label: "Email" }, { key: "phone", label: "Phone" }, { key: "county", label: "County / community" },
+      { key: "selected_course_slugs", label: "Selected courses", kind: "courses" },
+      { key: "requested_assistance_percent", label: "Requested assistance (not an approved award)", kind: "percent" },
+      { key: "total_course_fees_lrd", label: "Original total course cost", kind: "money" },
+      { key: "amount_requested_lrd", label: "Requested assistance amount", kind: "money" },
+      { key: "estimated_payment_lrd", label: "Estimated applicant payment", kind: "money" },
+      { key: "amount_awarded_lrd", label: "Final approved award", kind: "money" },
       { key: "household_situation", label: "Household situation", long: true }, { key: "essay", label: "Essay", long: true },
       { key: "document_paths", label: "Documents", kind: "list" },
     ],

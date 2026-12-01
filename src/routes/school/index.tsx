@@ -13,7 +13,7 @@ function Page() {
   <CTA to="/school/programs">View programs</CTA><CTA to="/school/apply" variant="outline">Apply</CTA>
 </PageHero>
 <Section kicker="Learning" title="How the School works">
-  <Grid items={[{title:"Hands-on first",body:"Every program is built around building real things."},{title:"Small cohorts",body:"Learners get direct attention from instructors."},{title:"Access matters",body:"Financial aid is available so cost is not the barrier."}]} />
+  <Grid items={[{title:"Hands-on first",body:"Every program is built around building real things."},{title:"Small cohorts",body:"Learners get direct attention from instructors."},{title:"Access matters",body:"Request financial aid through a separate application; all eight courses are eligible."}]} />
 </Section>
 <Section><Notice>Training venue details are shared privately with accepted learners only.</Notice></Section>
 </>

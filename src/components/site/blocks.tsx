@@ -67,13 +67,13 @@ export function Notice({ children }: { children: ReactNode }) {
   return <div className="border-l-2 border-primary bg-muted px-5 py-4 text-sm">{children}</div>;
 }
 
-type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea" | "select"; options?: string[]; required?: boolean };
+type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea" | "select"; options?: string[]; required?: boolean; defaultValue?: string };
 
-type Row = Record<string, string | boolean | null | string[]>;
+type Row = Record<string, string | number | boolean | null | string[]>;
 type SubmitTable = "contact_messages" | "creative_inquiries" | "training_applications" | "promotion_submissions" | "partnership_inquiries" | "financial_aid_applications";
 
 /** Saves the visitor's submission to the CodeStars database. Visitors can write but never read submissions. */
-export function SubmitForm({ table, toRow, fields, submitLabel, documents = false, successMessage = "Thank you — we received your submission and will reply by email." }: { table: SubmitTable; toRow: (v: Record<string, string>) => Row; fields: Field[]; submitLabel: string; documents?: boolean; successMessage?: string }) {
+export function SubmitForm({ table, toRow, fields, submitLabel, documents = false, children, successMessage = "Thank you — we received your submission and will reply by email." }: { table: SubmitTable; toRow: (v: Record<string, string>) => Row; fields: Field[]; submitLabel: string; documents?: boolean; children?: ReactNode; successMessage?: string }) {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
@@ -118,13 +118,14 @@ export function SubmitForm({ table, toRow, fields, submitLabel, documents = fals
   const cls = "mt-2 w-full border border-input bg-card px-3 py-2.5 text-sm focus:border-primary focus:outline-none";
   return (
     <form onSubmit={onSubmit} className="grid max-w-2xl gap-5">
+      <fieldset disabled={sending} className="grid min-w-0 gap-5">
       {fields.map((f) => (
         <label key={f.name} className="text-sm font-medium">
           {f.label}{f.required && <span className="text-primary"> *</span>}
           {f.type === "textarea" ? (
             <textarea name={f.name} required={f.required} maxLength={5000} rows={5} className={cls} />
           ) : f.type === "select" ? (
-            <select name={f.name} required={f.required} className={cls} defaultValue="">
+            <select name={f.name} required={f.required} className={cls} defaultValue={f.defaultValue ?? ""}>
               <option value="" disabled>Select…</option>
               {f.options?.map((o) => <option key={o}>{o}</option>)}
             </select>
@@ -133,10 +134,12 @@ export function SubmitForm({ table, toRow, fields, submitLabel, documents = fals
           )}
         </label>
       ))}
+      {children}
       {documents && table === "financial_aid_applications" && <label className="text-sm font-medium">Supporting documents (optional)
         <input type="file" name="documents" multiple accept={AID_DOCUMENT_ACCEPT} disabled={sending} className={cls} onChange={(e) => { selectedFiles.current = Array.from(e.target.files ?? []); setError(""); }} />
         <span className="mt-2 block text-xs text-muted-foreground">PDF, JPG or PNG. Up to five files, 10 MB each. Only authorized administrators can access them.</span>
       </label>}
+      </fieldset>
       {error && <p className="text-sm text-primary" role="alert">{error}</p>}
       <div>
         <Button type="submit" size="lg" disabled={sending}>{sending ? "Sending…" : submitLabel}</Button>

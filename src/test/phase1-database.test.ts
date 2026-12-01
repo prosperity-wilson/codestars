@@ -29,6 +29,8 @@ beforeAll(async () => {
   await db.exec(migration("20261125001720_c5faaf72-8ce6-4914-bd4b-2173cf56f8ee.sql"));
   await db.exec(migration("20261125003938_e323105a-d38d-401a-90a5-4df895b79d01.sql"));
   await db.exec(migration("20261128043151_038c2fa5-d623-40f7-8966-a0508dc276d9.sql"));
+  await db.exec("insert into public.financial_aid_applications(id,full_name,email,essay) values('00000000-0000-4000-8000-000000000001','Legacy test','legacy@example.test','Legacy essay')");
+  await db.exec(migration("20261201001542_f6469216-6b74-44fe-bb2f-1ec66e8d29a7.sql"));
   await db.exec(`insert into auth.users(id) values('${adminId}'),('${userId}'); insert into public.user_roles(user_id,role) values('${adminId}','admin');`);
 }, 30000);
 
@@ -36,7 +38,7 @@ beforeEach(async () => {
   submissionId = randomUUID(); aidId = randomUUID();
   await asRole("postgres");
   await db.exec(`insert into public.promotion_submissions(id,name,email,promo_type,title,details) values('${submissionId}','Isolated test','test@example.test','Event','Local test event','Local test details');
-    insert into public.financial_aid_applications(id,full_name,email,essay,document_paths) values('${aidId}','Isolated test','test@example.test','Local test essay',array['incoming/${aidId}/proof.pdf']);`);
+    insert into public.financial_aid_applications(id,full_name,email,phone,household_situation,essay,selected_course_slugs,requested_assistance_percent,document_paths) values('${aidId}','Isolated test','test@example.test','123456789','Local circumstances','Local test essay',array['graphic-design'],50,array['incoming/${aidId}/proof.pdf']);`);
   await asRole("authenticated", adminId);
 });
 afterAll(async () => { await db.close(); });
@@ -120,7 +122,7 @@ describe("isolated database: aid awards, private documents and audit integrity",
     expect(await rows(`select amount_awarded_lrd from public.financial_aid_applications where id='${aidId}'`)).toEqual([{ amount_awarded_lrd: null }]);
   });
   it("rejects public applicants trying to award themselves aid", async () => {
-    await asRole("anon"); await expect(db.exec(`insert into public.financial_aid_applications(full_name,email,essay,amount_awarded_lrd) values('Local test','test@example.test','Local essay',100)`)).rejects.toThrow("row-level security");
+    await asRole("anon"); await expect(db.exec(`insert into public.financial_aid_applications(full_name,email,phone,household_situation,essay,selected_course_slugs,requested_assistance_percent,amount_awarded_lrd) values('Local test','test@example.test','123','Local circumstances','Local essay',array['graphic-design'],20,100)`)).rejects.toThrow("row-level security");
   });
   it("rolls back award changes when audit logging fails", async () => {
     await asRole("postgres"); await db.exec("revoke insert on public.admin_activity from authenticated");
@@ -135,5 +137,29 @@ describe("isolated database: aid awards, private documents and audit integrity",
     await asRole("postgres");
     await expect(db.exec(`update public.admin_activity set action='tampered' where record_id='${aidId}'`)).rejects.toThrow("immutable");
     await expect(db.exec(`delete from public.admin_activity where record_id='${aidId}'`)).rejects.toThrow("immutable");
+  });
+});
+
+describe("isolated database: authoritative School assistance requests", () => {
+  const insertRequest = (courses: string[], percentage: number) => db.query(`insert into public.financial_aid_applications(full_name,email,phone,household_situation,essay,selected_course_slugs,requested_assistance_percent,total_course_fees_lrd,amount_requested_lrd,estimated_payment_lrd) values('Local test','test@example.test','123','Local circumstances','Local essay',$1,$2,1,1,1)`, [courses,percentage]);
+  it.each([[20,200,800],[50,500,500],[80,800,200],[100,1000,0]])("recomputes forged totals for %i percent requests", async (percentage, assistance,payment) => {
+    await asRole("anon"); await insertRequest(["graphic-design","web-development"],percentage);
+    await asRole("authenticated",adminId);
+    const result = await rows(`select total_course_fees_lrd,amount_requested_lrd,estimated_payment_lrd from public.financial_aid_applications where full_name='Local test' and requested_assistance_percent=${percentage} order by created_at desc limit 1`);
+    expect(result).toEqual([{total_course_fees_lrd:"1000",amount_requested_lrd:String(assistance),estimated_payment_lrd:String(payment)}]);
+  });
+  it("rejects no courses", async () => { await asRole("anon"); await expect(insertRequest([],20)).rejects.toThrow("official courses"); });
+  it("rejects unknown courses", async () => { await asRole("anon"); await expect(insertRequest(["fake-course"],20)).rejects.toThrow("official courses"); });
+  it("rejects duplicate course fee inflation", async () => { await asRole("anon"); await expect(insertRequest(["graphic-design","graphic-design"],20)).rejects.toThrow("official courses"); });
+  it("rejects unsupported percentages", async () => { await asRole("anon"); await expect(insertRequest(["graphic-design"],99)).rejects.toThrow("percent"); });
+  it("preserves original request values while award/status/notes edits are audited", async () => {
+    await expect(db.exec(`update public.financial_aid_applications set estimated_payment_lrd=0 where id='${aidId}'`)).rejects.toThrow("cannot be changed");
+    await db.exec(`update public.financial_aid_applications set amount_awarded_lrd=200,status='partially_approved',admin_notes='Local review' where id='${aidId}'`);
+    expect(await rows(`select amount_requested_lrd,estimated_payment_lrd,amount_awarded_lrd from public.financial_aid_applications where id='${aidId}'`)).toEqual([{amount_requested_lrd:"250",estimated_payment_lrd:"250",amount_awarded_lrd:"200"}]);
+    expect((await rows(`select action from public.admin_activity where record_id='${aidId}'`)).map((r) => r['action'])).toEqual(expect.arrayContaining(["award_updated","status_changed","notes_updated"]));
+  });
+  it("preserves legacy applications without inventing course or percentage values", async () => {
+    await db.exec("update public.financial_aid_applications set amount_awarded_lrd=100 where id='00000000-0000-4000-8000-000000000001'");
+    expect(await rows("select essay,selected_course_slugs,requested_assistance_percent,amount_awarded_lrd from public.financial_aid_applications where id='00000000-0000-4000-8000-000000000001'")).toEqual([{essay:"Legacy essay",selected_course_slugs:null,requested_assistance_percent:null,amount_awarded_lrd:"100"}]);
   });
 });
