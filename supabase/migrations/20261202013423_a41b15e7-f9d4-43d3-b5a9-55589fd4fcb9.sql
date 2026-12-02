@@ -1,0 +1,2 @@
+ALTER TABLE public.training_applications DROP CONSTRAINT IF EXISTS training_applications_program_name_check;
+ALTER TABLE public.training_applications ADD CONSTRAINT training_applications_program_name_check CHECK (char_length(program_name) <= 1000);
