@@ -97,7 +97,7 @@ export function SubmitForm({ table, toRow, fields, submitLabel, documents = fals
         for (const file of files) {
           let path = uploaded.current.get(file);
           if (!path) {
-            const name = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-100);
+            const name = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").replace(/\.{2,}/g, ".").slice(-100).replace(/\.[^.]+$/, (extension) => extension.toLowerCase());
             path = `incoming/${crypto.randomUUID()}/${name}`;
             const { error: uploadError } = await supabase.storage.from("private-documents").upload(path, file, { contentType: file.type, upsert: false });
             if (uploadError) throw new Error("A document couldn't be uploaded. Please try again; your completed uploads will be reused.");

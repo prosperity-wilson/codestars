@@ -52,6 +52,13 @@ describe("isolated public aid upload flow", () => {
     submit(pdf()); await screen.findByRole("alert");
     expect(mocks.insert).not.toHaveBeenCalled();
   });
+  it("normalizes uppercase extensions and consecutive dots for safe stored paths", async () => {
+    const file = pdf();
+    Object.defineProperty(file, "name", { value: "Proof..PDF" });
+    submit(file);
+    await waitFor(() => expect(mocks.insert).toHaveBeenCalledOnce());
+    expect(mocks.upload.mock.calls[0]?.[0]).toMatch(/^incoming\/[a-f0-9-]+\/Proof\.pdf$/);
+  });
   it("rejects invalid document types before any upload or record save", async () => {
     submit(new File(["invalid"], "proof.exe", { type: "application/octet-stream" }));
     await screen.findByRole("alert");

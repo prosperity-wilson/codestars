@@ -1,7 +1,8 @@
 # Roadmap
-- [ ] School: eight official courses at LRD 500 and standard registration without aid fields
-- [ ] Separate aid: all eight courses, assistance calculator, server-validated values, admin request details
-- [ ] School milestone: isolated regression tests and desktop/mobile verification
+- [x] School: eight official courses at LRD 500 and standard registration without aid fields
+- [x] Separate aid: all eight courses, assistance calculator, server-validated values, admin request details
+- [x] School milestone: isolated regression tests and desktop/mobile verification
+- [ ] School milestone: live production aid submission/document/administrator acceptance — blocked by unavailable administrator session; no fabricated production submissions
 - [x] Site structure: 18 pages, nav, footer, brand
 - [x] Add uploaded logo (header, home, favicon)
 - [x] Backend: tables, admin role, RLS, private documents storage, forms save to database

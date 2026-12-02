@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { PageHero, Section } from "@/components/site/blocks";
+import { Section } from "@/components/site/blocks";
 
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Palette, Globe, Code, Boxes, GitBranch, Terminal, Wifi, Sparkles } from "lucide-react";
@@ -14,10 +14,17 @@ export const Route = createFileRoute("/school/programs")({
 
 function Page() {
   return <>
-    <PageHero eyebrow="CodeStars School / Courses" title="Skills worth building." intro="Eight practical technology courses. Choose your next skill and put it to work.">
-      <span className="font-mono text-sm">LRD 500 per course</span>
-      <Button asChild variant="outline"><Link to="/school/financial-aid">Apply for Financial Aid <ArrowUpRight /></Link></Button>
-    </PageHero>
+    <section className="border-b border-border">
+      <div className="mx-auto max-w-6xl px-5 py-8 md:py-16">
+        <p className="font-mono text-xs uppercase tracking-widest text-primary">Eight official courses</p>
+        <h1 className="mt-4 text-4xl font-medium leading-tight md:text-6xl">CodeStars School</h1>
+        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Practical technology skills. Choose your next course and put it to work.</p>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <span className="font-mono text-sm">LRD 500 per course</span>
+          <Button asChild variant="outline"><Link to="/school/financial-aid">Apply for Financial Aid <ArrowUpRight /></Link></Button>
+        </div>
+      </div>
+    </section>
     <Section>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
         <h2 className="text-3xl">Course catalogue</h2>

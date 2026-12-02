@@ -4,8 +4,11 @@ import { FinancialAidForm } from "@/components/site/FinancialAidForm";
 
 const mocks = vi.hoisted(() => ({ insert: vi.fn(), upload: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: () => ({ insert:mocks.insert }), storage: { from: () => ({ upload:mocks.upload }) } } }));
-beforeEach(() => { vi.clearAllMocks(); mocks.insert.mockResolvedValue({ error:null }); });
-afterEach(cleanup);
+beforeEach(() => {
+  vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
+  vi.clearAllMocks(); mocks.insert.mockResolvedValue({ error:null });
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("separate aid application", () => {
   it("updates multiple course selections and each assistance level immediately", () => {
