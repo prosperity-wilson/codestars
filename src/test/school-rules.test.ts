@@ -24,4 +24,8 @@ describe("official School rules", () => {
   it("keeps normal registration separate even if an aid value is injected", () => {
     expect(trainingApplicationRow({ program:"Graphic Design", aid:"Yes" }).requests_financial_aid).toBe(false);
   });
+  it("registers several courses in one application", () => {
+    expect(trainingApplicationRow({ program:"Graphic Design; Web Development" }).program_name).toBe("Graphic Design; Web Development");
+  });
+  it("requires at least one course", () => { expect(() => trainingApplicationRow({ program:"" })).toThrow(); });
 });

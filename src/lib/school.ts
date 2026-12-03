@@ -27,6 +27,8 @@ export const formatLrd = (value: number) => `LRD ${value.toLocaleString("en-LR",
 export const courseTitle = (slug: string) => COURSES.find((course) => course.slug === slug)?.title ?? slug;
 
 export function trainingApplicationRow(v: Record<string, string>) {
-  if (!COURSES.some((course) => course.title === v["program"])) throw new Error("Select an official course.");
-  return { full_name: v["name"] ?? "", email: v["email"] ?? "", phone: v["phone"] ?? "", county: v["county"] ?? "", program_name: v["program"] ?? "", requests_financial_aid: false, motivation: v["why"] ?? "" };
+  const picked = (v["program"] ?? "").split("; ").filter(Boolean);
+  if (picked.length === 0) throw new Error("Select at least one course.");
+  if (new Set(picked).size !== picked.length || !picked.every((t) => COURSES.some((course) => course.title === t))) throw new Error("Select official courses only.");
+  return { full_name: v["name"] ?? "", email: v["email"] ?? "", phone: v["phone"] ?? "", county: v["county"] ?? "", program_name: picked.join("; "), requests_financial_aid: false, motivation: v["why"] ?? "" };
 }

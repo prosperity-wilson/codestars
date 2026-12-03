@@ -40,3 +40,4 @@ use the editor.
 
 - School catalogue and calculator share src/lib/school.ts; the aid insert trigger independently enforces the approved fee and levels, so direct API writes cannot forge request totals. Update both fee definitions together when approved fees change.
 - FinancialAidForm composes SubmitForm and its existing private upload/retry workflow; request snapshots are immutable, while existing administrator award/status/notes updates remain audited.
+- Site photos are AI-generated illustrations labelled "Illustrative image(s)"; replace with real CodeStars photos when supplied. Motion uses rise/slow-zoom utilities in styles.css and is disabled under prefers-reduced-motion.

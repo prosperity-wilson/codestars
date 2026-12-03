@@ -8,9 +8,9 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
-        <h1 className="mt-4 max-w-4xl text-4xl font-medium leading-[1.05] md:text-6xl">{title}</h1>
-        {intro && <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
+        <p className="animate-rise font-mono text-xs uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
+        <h1 className="animate-rise delay-1 mt-4 max-w-4xl text-4xl font-medium leading-[1.05] md:text-6xl">{title}</h1>
+        {intro && <p className="animate-rise delay-2 mt-6 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
     </section>
@@ -67,7 +67,7 @@ export function Notice({ children }: { children: ReactNode }) {
   return <div className="border-l-2 border-primary bg-muted px-5 py-4 text-sm">{children}</div>;
 }
 
-type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea" | "select"; options?: string[]; required?: boolean; defaultValue?: string };
+type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea" | "select" | "checkboxes"; options?: string[]; required?: boolean; defaultValue?: string };
 
 type Row = Record<string, string | number | boolean | null | string[]>;
 type SubmitTable = "contact_messages" | "creative_inquiries" | "training_applications" | "promotion_submissions" | "partnership_inquiries" | "financial_aid_applications";
@@ -83,7 +83,7 @@ export function SubmitForm({ table, toRow, fields, submitLabel, documents = fals
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const v: Record<string, string> = {};
-    fields.forEach((f) => { v[f.name] = String(data.get(f.name) ?? "").trim(); });
+    fields.forEach((f) => { v[f.name] = f.type === "checkboxes" ? data.getAll(f.name).map(String).join("; ") : String(data.get(f.name) ?? "").trim(); });
     if (v["email"] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v["email"])) return setError("Please enter a valid email address.");
     setError(""); setSending(true);
     try {
@@ -122,7 +122,9 @@ export function SubmitForm({ table, toRow, fields, submitLabel, documents = fals
       {fields.map((f) => (
         <label key={f.name} className="text-sm font-medium">
           {f.label}{f.required && <span className="text-primary"> *</span>}
-          {f.type === "textarea" ? (
+          {f.type === "checkboxes" ? (
+            <span className="mt-3 grid gap-2 sm:grid-cols-2">{f.options?.map((o) => <span key={o} className="flex items-start gap-3 border border-input bg-card px-3 py-2.5 font-normal has-[:checked]:border-primary"><input type="checkbox" name={f.name} value={o} defaultChecked={f.defaultValue === o} aria-label={o} className="mt-0.5 accent-primary" /><span>{o}</span></span>)}</span>
+          ) : f.type === "textarea" ? (
             <textarea name={f.name} required={f.required} maxLength={5000} rows={5} className={cls} />
           ) : f.type === "select" ? (
             <select name={f.name} required={f.required} className={cls} defaultValue={f.defaultValue ?? ""}>
@@ -145,5 +147,16 @@ export function SubmitForm({ table, toRow, fields, submitLabel, documents = fals
         <Button type="submit" size="lg" disabled={sending}>{sending ? "Sending…" : submitLabel}</Button>
       </div>
     </form>
+  );
+}
+
+export function Photo({ src, alt, caption, priority = false }: { src: string; alt: string; caption?: string; priority?: boolean }) {
+  return (
+    <figure className="group overflow-hidden rounded-md border border-border bg-muted">
+      <div className="aspect-[4/3] overflow-hidden">
+        <img src={src} alt={alt} width={1472} height={1104} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} className="animate-slow-zoom h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      </div>
+      {caption && <figcaption className="px-4 py-3 font-mono text-xs text-muted-foreground">{caption}</figcaption>}
+    </figure>
   );
 }
