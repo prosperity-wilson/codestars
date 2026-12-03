@@ -78,7 +78,7 @@ export function SubmitForm({ table, toRow, fields, submitLabel, documents = fals
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const uploaded = useRef(new Map<File, string>());
-  const selectedFiles = useRef<File[]>([]);
+  const [files, setFiles] = useState<File[]>([]);
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -90,8 +90,7 @@ export function SubmitForm({ table, toRow, fields, submitLabel, documents = fals
       const row = Object.fromEntries(Object.entries(toRow(v)).map(([k, x]) => [k, x === "" ? null : x]));
       const { supabase } = await import("@/integrations/supabase/client");
       if (documents && table === "financial_aid_applications") {
-        const files = selectedFiles.current;
-        if (files.length > AID_DOCUMENT_MAX_COUNT) throw new Error("Choose no more than five documents.");
+                if (files.length > AID_DOCUMENT_MAX_COUNT) throw new Error("Choose no more than five documents.");
         await Promise.all(files.map(validateAidDocumentContents));
         const paths: string[] = [];
         for (const file of files) {
@@ -138,8 +137,11 @@ export function SubmitForm({ table, toRow, fields, submitLabel, documents = fals
       ))}
       {children}
       {documents && table === "financial_aid_applications" && <label className="text-sm font-medium">Supporting documents (optional)
-        <input type="file" name="documents" multiple accept={AID_DOCUMENT_ACCEPT} disabled={sending} className={cls} onChange={(e) => { selectedFiles.current = Array.from(e.target.files ?? []); setError(""); }} />
-        <span className="mt-2 block text-xs text-muted-foreground">PDF, JPG or PNG. Up to five files, 10 MB each. Only authorized administrators can access them.</span>
+        <input type="file" name="documents" multiple accept={AID_DOCUMENT_ACCEPT} disabled={sending || files.length >= AID_DOCUMENT_MAX_COUNT} className={cls} onChange={(e) => { const added = Array.from(e.target.files ?? []); setFiles((prev) => [...prev, ...added.filter((a) => !prev.some((p) => p.name === a.name && p.size === a.size))].slice(0, AID_DOCUMENT_MAX_COUNT)); e.target.value = ""; setError(added.length + files.length > AID_DOCUMENT_MAX_COUNT ? "Only the first five documents were kept." : ""); }} />
+        {files.length > 0 && <ul className="mt-3 grid gap-2 font-normal">{files.map((f) => (
+          <li key={f.name + f.size} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border border-input bg-card px-3 py-2"><span className="min-w-0 truncate">{f.name}</span><button type="button" onClick={(e) => { e.preventDefault(); setFiles((prev) => prev.filter((x) => x !== f)); }} className="shrink-0 text-xs text-primary underline">Remove</button></li>
+        ))}</ul>}
+        <span className="mt-2 block text-xs text-muted-foreground">PDF, JPG or PNG. Add up to five files (you can pick several at once or add them one by one), 10 MB each. Only authorized administrators can access them.</span>
       </label>}
       </fieldset>
       {error && <p className="text-sm text-primary" role="alert">{error}</p>}

@@ -59,6 +59,18 @@ describe("isolated public aid upload flow", () => {
     await waitFor(() => expect(mocks.insert).toHaveBeenCalledOnce());
     expect(mocks.upload.mock.calls[0]?.[0]).toMatch(/^incoming\/[a-f0-9-]+\/Proof\.pdf$/);
   });
+  it("keeps documents added in separate selections and uploads all of them", async () => {
+    render(<SubmitForm {...props} />);
+    fireEvent.change(screen.getByLabelText(/Email/), { target: { value: "test@example.test" } });
+    const input = screen.getByLabelText(/Supporting documents/);
+    const second = pdf(); Object.defineProperty(second, "name", { value: "second.pdf" });
+    fireEvent.change(input, { target: { files: [pdf()] } });
+    fireEvent.change(input, { target: { files: [second] } });
+    fireEvent.submit(screen.getByRole("button", { name: "Submit aid request" }).closest("form") as HTMLFormElement);
+    await waitFor(() => expect(mocks.insert).toHaveBeenCalledOnce());
+    expect(mocks.upload).toHaveBeenCalledTimes(2);
+    expect((mocks.insert.mock.calls[0]?.[0] as { document_paths: string[] }).document_paths).toHaveLength(3);
+  });
   it("rejects invalid document types before any upload or record save", async () => {
     submit(new File(["invalid"], "proof.exe", { type: "application/octet-stream" }));
     await screen.findByRole("alert");

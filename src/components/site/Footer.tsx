@@ -31,7 +31,7 @@ export function Footer() {
       <div className="border-t border-secondary-foreground/15">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5 py-5 text-xs opacity-60">
           <span>© {new Date().getFullYear()} CodeStars. Paynesville, Liberia.</span>
-          <a href={ORG.github} target="_blank" rel="noreferrer" className="hover:underline">GitHub</a>
+          <span className="flex gap-4"><Link to="/admin" className="hover:underline">Faculty</Link><a href={ORG.github} target="_blank" rel="noreferrer" className="hover:underline">GitHub</a></span>
         </div>
       </div>
     </footer>
