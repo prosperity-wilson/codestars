@@ -12,3 +12,8 @@
 - [x] Phase 1: isolated security/functional tests and public browser checks without production test records
 - [ ] Phase 1: live administrator upload/review/download/publication acceptance check — blocked by unavailable administrator session; no production aid documents or promotion submissions exist
 - [ ] Public images storage — workspace blocks public buckets
+- [ ] Phase 2: Privacy Policy and Terms, including confirmed generally non-refundable fee policy
+- [ ] Phase 2: public gallery and private-storage faculty management
+- [ ] Phase 2: public news and faculty publishing, attachments, expiry, audit logging
+- [ ] Phase 2: newsletter subscribe/unsubscribe and distribution preference foundation; delivery blocked by no configured marketing email provider
+- [ ] Phase 2: navigation, isolated tests, production build, and public browser verification
