@@ -15,7 +15,11 @@ import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminCategoryRouteImport } from './routes/admin/$category'
 import { Route as AdminActivityRouteImport } from './routes/admin/activity'
@@ -26,6 +30,7 @@ import { Route as CreativePortfolioRouteImport } from './routes/creative/portfol
 import { Route as CreativeServicesRouteImport } from './routes/creative/services'
 import { Route as ImpactIndexRouteImport } from './routes/impact/index'
 import { Route as ImpactPartnersRouteImport } from './routes/impact/partners'
+import { Route as NewsletterUnsubscribeRouteImport } from './routes/newsletter.unsubscribe'
 import { Route as PromotionsIndexRouteImport } from './routes/promotions/index'
 import { Route as PromotionsSubmitRouteImport } from './routes/promotions/submit'
 import { Route as SchoolIndexRouteImport } from './routes/school/index'
@@ -63,9 +68,29 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -118,6 +143,11 @@ const ImpactPartnersRoute = ImpactPartnersRouteImport.update({
   path: '/impact/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsletterUnsubscribeRoute = NewsletterUnsubscribeRouteImport.update({
+  id: '/newsletter/unsubscribe',
+  path: '/newsletter/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PromotionsIndexRoute = PromotionsIndexRouteImport.update({
   id: '/promotions/',
   path: '/promotions/',
@@ -156,7 +186,11 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/gallery': typeof GalleryRoute
   '/login': typeof LoginRoute
+  '/news': typeof NewsRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/admin/$category': typeof AdminCategoryRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/login': typeof AdminLoginRoute
@@ -164,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/creative/portfolio': typeof CreativePortfolioRoute
   '/creative/services': typeof CreativeServicesRoute
   '/impact/partners': typeof ImpactPartnersRoute
+  '/newsletter/unsubscribe': typeof NewsletterUnsubscribeRoute
   '/promotions/submit': typeof PromotionsSubmitRoute
   '/school/apply': typeof SchoolApplyRoute
   '/school/financial-aid': typeof SchoolFinancialAidRoute
@@ -180,7 +215,11 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/gallery': typeof GalleryRoute
   '/login': typeof LoginRoute
+  '/news': typeof NewsRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/admin/$category': typeof AdminCategoryRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/login': typeof AdminLoginRoute
@@ -188,6 +227,7 @@ export interface FileRoutesByTo {
   '/creative/portfolio': typeof CreativePortfolioRoute
   '/creative/services': typeof CreativeServicesRoute
   '/impact/partners': typeof ImpactPartnersRoute
+  '/newsletter/unsubscribe': typeof NewsletterUnsubscribeRoute
   '/promotions/submit': typeof PromotionsSubmitRoute
   '/school/apply': typeof SchoolApplyRoute
   '/school/financial-aid': typeof SchoolFinancialAidRoute
@@ -206,7 +246,11 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/gallery': typeof GalleryRoute
   '/login': typeof LoginRoute
+  '/news': typeof NewsRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/admin/$category': typeof AdminCategoryRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin_/login': typeof AdminLoginRoute
@@ -214,6 +258,7 @@ export interface FileRoutesById {
   '/creative/portfolio': typeof CreativePortfolioRoute
   '/creative/services': typeof CreativeServicesRoute
   '/impact/partners': typeof ImpactPartnersRoute
+  '/newsletter/unsubscribe': typeof NewsletterUnsubscribeRoute
   '/promotions/submit': typeof PromotionsSubmitRoute
   '/school/apply': typeof SchoolApplyRoute
   '/school/financial-aid': typeof SchoolFinancialAidRoute
@@ -233,7 +278,11 @@ export interface FileRouteTypes {
     | '/community'
     | '/contact'
     | '/faq'
+    | '/gallery'
     | '/login'
+    | '/news'
+    | '/privacy'
+    | '/terms'
     | '/admin/$category'
     | '/admin/activity'
     | '/admin/login'
@@ -241,6 +290,7 @@ export interface FileRouteTypes {
     | '/creative/portfolio'
     | '/creative/services'
     | '/impact/partners'
+    | '/newsletter/unsubscribe'
     | '/promotions/submit'
     | '/school/apply'
     | '/school/financial-aid'
@@ -257,7 +307,11 @@ export interface FileRouteTypes {
     | '/community'
     | '/contact'
     | '/faq'
+    | '/gallery'
     | '/login'
+    | '/news'
+    | '/privacy'
+    | '/terms'
     | '/admin/$category'
     | '/admin/activity'
     | '/admin/login'
@@ -265,6 +319,7 @@ export interface FileRouteTypes {
     | '/creative/portfolio'
     | '/creative/services'
     | '/impact/partners'
+    | '/newsletter/unsubscribe'
     | '/promotions/submit'
     | '/school/apply'
     | '/school/financial-aid'
@@ -282,7 +337,11 @@ export interface FileRouteTypes {
     | '/community'
     | '/contact'
     | '/faq'
+    | '/gallery'
     | '/login'
+    | '/news'
+    | '/privacy'
+    | '/terms'
     | '/admin/$category'
     | '/admin/activity'
     | '/admin_/login'
@@ -290,6 +349,7 @@ export interface FileRouteTypes {
     | '/creative/portfolio'
     | '/creative/services'
     | '/impact/partners'
+    | '/newsletter/unsubscribe'
     | '/promotions/submit'
     | '/school/apply'
     | '/school/financial-aid'
@@ -308,12 +368,17 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  GalleryRoute: typeof GalleryRoute
   LoginRoute: typeof LoginRoute
+  NewsRoute: typeof NewsRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   AdminLoginRoute: typeof AdminLoginRoute
   CreativeHireRoute: typeof CreativeHireRoute
   CreativePortfolioRoute: typeof CreativePortfolioRoute
   CreativeServicesRoute: typeof CreativeServicesRoute
   ImpactPartnersRoute: typeof ImpactPartnersRoute
+  NewsletterUnsubscribeRoute: typeof NewsletterUnsubscribeRoute
   PromotionsSubmitRoute: typeof PromotionsSubmitRoute
   SchoolApplyRoute: typeof SchoolApplyRoute
   SchoolFinancialAidRoute: typeof SchoolFinancialAidRoute
@@ -368,11 +433,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -445,6 +538,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImpactPartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletter/unsubscribe': {
+      id: '/newsletter/unsubscribe'
+      path: '/newsletter/unsubscribe'
+      fullPath: '/newsletter/unsubscribe'
+      preLoaderRoute: typeof NewsletterUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/promotions/': {
       id: '/promotions/'
       path: '/promotions'
@@ -513,12 +613,17 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  GalleryRoute: GalleryRoute,
   LoginRoute: LoginRoute,
+  NewsRoute: NewsRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   AdminLoginRoute: AdminLoginRoute,
   CreativeHireRoute: CreativeHireRoute,
   CreativePortfolioRoute: CreativePortfolioRoute,
   CreativeServicesRoute: CreativeServicesRoute,
   ImpactPartnersRoute: ImpactPartnersRoute,
+  NewsletterUnsubscribeRoute: NewsletterUnsubscribeRoute,
   PromotionsSubmitRoute: PromotionsSubmitRoute,
   SchoolApplyRoute: SchoolApplyRoute,
   SchoolFinancialAidRoute: SchoolFinancialAidRoute,
