@@ -47,29 +47,44 @@ export type Database = {
       }
       announcements: {
         Row: {
+          archived_at: string | null
+          attachment_name: string | null
+          attachment_path: string | null
           body: string
           created_at: string
+          expires_at: string | null
           id: string
           is_published: boolean
+          newsletter_opt_in: boolean
           published_at: string | null
           title: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          archived_at?: string | null
+          attachment_name?: string | null
+          attachment_path?: string | null
           body: string
           created_at?: string
+          expires_at?: string | null
           id?: string
           is_published?: boolean
+          newsletter_opt_in?: boolean
           published_at?: string | null
           title: string
           updated_at?: string
         }
         Update: {
+          archived_at?: string | null
+          attachment_name?: string | null
+          attachment_path?: string | null
           body?: string
           created_at?: string
+          expires_at?: string | null
           id?: string
           is_published?: boolean
+          newsletter_opt_in?: boolean
           published_at?: string | null
           title?: string
           updated_at?: string
@@ -276,6 +291,77 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      gallery_photos: {
+        Row: {
+          activity_date: string
+          album: string | null
+          caption: string | null
+          created_at: string
+          id: string
+          image_path: string
+          is_published: boolean
+          published_at: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          activity_date: string
+          album?: string | null
+          caption?: string | null
+          created_at?: string
+          id?: string
+          image_path: string
+          is_published?: boolean
+          published_at?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          activity_date?: string
+          album?: string | null
+          caption?: string | null
+          created_at?: string
+          id?: string
+          image_path?: string
+          is_published?: boolean
+          published_at?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      newsletter_subscribers: {
+        Row: {
+          consent_at: string
+          created_at: string
+          email: string
+          id: string
+          subscribed_at: string
+          unsubscribed_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent_at?: string
+          created_at?: string
+          email: string
+          id?: string
+          subscribed_at?: string
+          unsubscribed_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          consent_at?: string
+          created_at?: string
+          email?: string
+          id?: string
+          subscribed_at?: string
+          unsubscribed_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       partnership_inquiries: {
         Row: {
@@ -587,6 +673,8 @@ export type Database = {
         Args: { p_publish: boolean; p_submission_id: string }
         Returns: string
       }
+      subscribe_newsletter: { Args: { p_email: string }; Returns: undefined }
+      unsubscribe_newsletter: { Args: { p_email: string }; Returns: undefined }
     }
     Enums: {
       aid_status:
