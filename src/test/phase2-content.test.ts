@@ -2,6 +2,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { readFileSync, readdirSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { normalizeNewsletterEmail } from "@/lib/newsletter-rules";
 import { validateGalleryImageContents, validateNewsAttachmentContents } from "@/lib/content-rules";
 
 // Isolated memory database only; never production records.
@@ -58,23 +59,30 @@ describe("news", () => {
 });
 
 describe("newsletter", () => {
-  it("prevents duplicates, allows unsubscribe, and hides subscribers from visitors", async () => {
+  it("keeps one record per normalized email and hides subscribers from visitors", async () => {
+    await as("postgres");
+    await db.exec("insert into public.newsletter_subscribers(email) values('reader@example.test')");
+    await expect(db.exec("insert into public.newsletter_subscribers(email) values('reader@example.test')")).rejects.toThrow("duplicate");
+    await expect(db.exec("insert into public.newsletter_subscribers(email) values('Reader@Example.test')")).rejects.toThrow("newsletter_email_normalized");
     await as("anon");
-    await db.query("select public.subscribe_newsletter($1)", ["Reader@Example.test "]);
-    await db.query("select public.subscribe_newsletter($1)", ["reader@example.test"]);
-    expect(await rows("select id from public.newsletter_subscribers")).toHaveLength(0);
-    await db.query("select public.unsubscribe_newsletter($1)", ["reader@example.test"]);
-    await as("authenticated", adminId);
-    const r = await rows("select email,unsubscribed_at from public.newsletter_subscribers");
-    expect(r).toHaveLength(1); expect(r[0]!["email"]).toBe("reader@example.test"); expect(r[0]!["unsubscribed_at"]).not.toBeNull();
+    await expect(db.exec("select id from public.newsletter_subscribers")).rejects.toThrow("permission denied");
+    await expect(db.exec("insert into public.newsletter_subscribers(email) values('x@example.test')")).rejects.toThrow("permission denied");
+    await as("authenticated", userId); expect(await rows("select id from public.newsletter_subscribers")).toHaveLength(0);
+    await as("authenticated", adminId); expect(await rows("select id from public.newsletter_subscribers")).toHaveLength(1);
   });
-  it("rejects invalid email", async () => {
-    await as("anon"); await expect(db.query("select public.subscribe_newsletter($1)", ["nope"])).rejects.toThrow("valid email");
+  it("normalizes and validates emails before saving", () => {
+    expect(normalizeNewsletterEmail(" Reader@Example.TEST ")).toBe("reader@example.test");
+    expect(() => normalizeNewsletterEmail("nope")).toThrow("valid email");
   });
 });
 
 describe("file validation", () => {
-  const f = (bytes: number[], name: string, type: string) => new File([new Uint8Array(bytes)], name, { type });
+  // jsdom's Blob lacks arrayBuffer; this models the browser's real byte read.
+  const f = (bytes: number[], name: string, type: string) => {
+    const file = new File([new Uint8Array(bytes)], name, { type });
+    Object.defineProperty(file, "slice", { value: () => ({ arrayBuffer: async () => new Uint8Array(bytes).buffer }) });
+    return file;
+  };
   it("accepts real PNG and rejects disguised gallery files", async () => {
     await expect(validateGalleryImageContents(f([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], "a.png", "image/png"))).resolves.toBeUndefined();
     await expect(validateGalleryImageContents(f([1, 2, 3], "a.png", "image/png"))).rejects.toThrow();

@@ -41,3 +41,5 @@ use the editor.
 - School catalogue and calculator share src/lib/school.ts; the aid insert trigger independently enforces the approved fee and levels, so direct API writes cannot forge request totals. Update both fee definitions together when approved fees change.
 - FinancialAidForm composes SubmitForm and its existing private upload/retry workflow; request snapshots are immutable, while existing administrator award/status/notes updates remain audited.
 - Site photos are AI-generated illustrations labelled "Illustrative image(s)"; replace with real CodeStars photos when supplied. Motion uses rise/slow-zoom utilities in styles.css and is disabled under prefers-reduced-motion.
+- Gallery photos and news attachments live in private buckets; visitors get short-lived signed links only via server functions that re-check publication/expiry. Content changes are audited by database triggers on gallery_photos/announcements.
+- Newsletter subscribe/unsubscribe run in server functions with the service-role client; visitors have no table grants. No email provider is configured, so the UI must never claim newsletters were sent.

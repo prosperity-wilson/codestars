@@ -673,8 +673,6 @@ export type Database = {
         Args: { p_publish: boolean; p_submission_id: string }
         Returns: string
       }
-      subscribe_newsletter: { Args: { p_email: string }; Returns: undefined }
-      unsubscribe_newsletter: { Args: { p_email: string }; Returns: undefined }
     }
     Enums: {
       aid_status:

@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { subscribeNewsletter } from "@/lib/newsletter.functions";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 
 export function NewsletterForm() {
+  const subscribe = useServerFn(subscribeNewsletter);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -13,9 +15,9 @@ export function NewsletterForm() {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setMessage(""); setError("");
-    const { error: rpcError } = await supabase.rpc("subscribe_newsletter", { p_email: email });
+    const ok = await subscribe({ data: { email, consent: true } }).then(() => true, () => false);
     setBusy(false);
-    if (rpcError) return setError("We couldn't save your subscription. Please check the email address and try again.");
+    if (!ok) return setError("We couldn't save your subscription. Please check the email address and try again.");
     setMessage("Your subscription preference is saved. Newsletter email delivery is not active yet.");
     setEmail(""); setConsent(false);
   }

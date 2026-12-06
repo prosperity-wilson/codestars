@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero, Section } from "@/components/site/blocks";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { unsubscribeNewsletter } from "@/lib/newsletter.functions";
 
 export const Route = createFileRoute("/newsletter/unsubscribe")({
   head: () => ({ meta: [
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/newsletter/unsubscribe")({
 });
 
 function UnsubscribePage() {
+  const unsubscribe = useServerFn(unsubscribeNewsletter);
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -21,9 +23,9 @@ function UnsubscribePage() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setDone(false); setError("");
-    const { error: rpcError } = await supabase.rpc("unsubscribe_newsletter", { p_email: email });
+    const ok = await unsubscribe({ data: { email } }).then(() => true, () => false);
     setBusy(false);
-    if (rpcError) return setError("We couldn't process that address. Please check it and try again.");
+    if (!ok) return setError("We couldn't process that address. Please check it and try again.");
     setDone(true); setEmail("");
   }
 
