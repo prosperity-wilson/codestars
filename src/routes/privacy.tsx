@@ -4,31 +4,191 @@ import { ORG } from "@/components/site/nav";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({ meta: [
-    { title: "Privacy Policy — CodeStars" }, { name: "description", content: "How CodeStars collects, uses, protects and retains website, application and newsletter information." },
-    { property: "og:title", content: "Privacy Policy — CodeStars" }, { property: "og:description", content: "How CodeStars collects, uses, protects and retains website, application and newsletter information." },
+    { title: "Privacy Policy — CodeStars" }, { name: "description", content: "How CodeStars collects, uses, stores and protects personal information submitted through its website, applications and communications." },
+    { property: "og:title", content: "Privacy Policy — CodeStars" }, { property: "og:description", content: "How CodeStars collects, uses, stores and protects personal information submitted through its website, applications and communications." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: PrivacyPage,
 });
 
-const sections = [
-  ["Information we collect", "We collect the information you choose to provide through contact, creative, training, financial-aid, promotion and partnership forms. This can include your name, email address, phone number, county or community, organization, course selections, motivations and the contents of your messages. Financial-aid applications may also include household circumstances and supporting documents. Newsletter subscribers provide an email address and consent record. Faculty accounts use sign-in credentials managed through our authentication service."],
-  ["Why we use it", "We use submitted information to respond to inquiries, review and administer applications, organize course participation, assess financial-aid requests, moderate promotions, manage partnerships, maintain administrative records and keep our services secure. We use newsletter information only to maintain your subscription preference and, when distribution becomes active, send the updates you consented to receive. Submitting another form never automatically subscribes you to the newsletter."],
-  ["Financial-aid documents", "Supporting documents are stored in private storage, not in a public photo or download folder. Applicants may upload permitted PDF, JPG or PNG files within the limits shown on the form. Only authorized CodeStars administrators can request short-lived links to view or download them. Do not upload passwords, payment-card details or documents you do not have permission to share."],
-  ["Who can access information", "Authorized CodeStars faculty and administrators can access submissions only for legitimate review and organizational work. Financial-aid information is restricted to authorized administrators. Our service providers process information for us: Supabase provides authentication, database and private file storage; Lovable provides hosting and the visitor analytics described below. Published gallery photographs, news articles and attachments are visible to website visitors, but drafts and unpublished items remain restricted."],
-  ["Retention", "We keep submissions, administrative activity and related records for as long as reasonably needed for the purpose collected, organizational recordkeeping, dispute resolution, security and any applicable legal obligations. Financial-aid documents may be retained while an application and any resulting participation are administered and for a reasonable review period afterward. Newsletter records are kept while a subscription is active and afterward as needed to respect an unsubscribe request. Gallery and news materials may remain published or archived until CodeStars removes them. Retention periods can vary, so this policy does not promise automatic deletion on a fixed date."],
-  ["Your choices and contacting us", `To ask about, correct or request deletion of your information, or to ask about a financial-aid document, email ${ORG.email}. We may need enough information to locate the relevant submission and protect it from unauthorized disclosure. Newsletter subscribers can use the unsubscribe page linked in the website footer. Unsubscribing stops future newsletter distribution to that address when distribution is active; it does not delete separate course, aid or contact records.`],
+type Block =
+  | { t: "p"; text: string }
+  | { t: "sub"; text: string }
+  | { t: "ul"; items: string[] }
+  | { t: "contact"; lines: string[] };
+
+const sections: { title: string; blocks: Block[] }[] = [
+  {
+    title: "1. Introduction",
+    blocks: [
+      { t: "p", text: "CodeStars is committed to respecting and protecting the privacy of everyone who interacts with our organization." },
+      { t: "p", text: "This Privacy Policy explains how CodeStars collects, uses, stores and protects personal information when visitors use our website, apply for training, request services, submit partnership inquiries, participate in activities or subscribe to our communications." },
+      { t: "p", text: "By using our website or submitting information to CodeStars, you acknowledge this policy." },
+    ],
+  },
+  {
+    title: "2. Information We Collect",
+    blocks: [
+      { t: "p", text: "Depending on how you interact with CodeStars, we may collect:" },
+      { t: "sub", text: "Training applications" },
+      { t: "ul", items: ["Full name and contact information.", "Educational background and relevant experience.", "Selected courses and application responses.", "Other information voluntarily provided during registration."] },
+      { t: "sub", text: "Financial aid applications" },
+      { t: "ul", items: ["Information provided to assess financial assistance requests.", "Supporting documents voluntarily submitted with an application.", "Selected courses and requested assistance."] },
+      { t: "sub", text: "Creative and service inquiries" },
+      { t: "ul", items: ["Name, email address and contact details.", "Project descriptions, requirements and supporting materials."] },
+      { t: "sub", text: "Partnership and collaboration inquiries" },
+      { t: "ul", items: ["Name and contact information.", "Organization or institution details.", "Proposed partnership activities and supporting information."] },
+      { t: "sub", text: "Newsletter subscriptions" },
+      { t: "ul", items: ["Email address.", "Subscription status and relevant subscription records."] },
+      { t: "sub", text: "Website communications" },
+      { t: "ul", items: ["Information voluntarily provided through contact forms and other communication channels."] },
+      { t: "p", text: "We only request information relevant to the purpose of the particular submission." },
+    ],
+  },
+  {
+    title: "3. How We Use Your Information",
+    blocks: [
+      { t: "p", text: "CodeStars uses submitted information to:" },
+      { t: "ul", items: [
+        "Process and review training applications.",
+        "Evaluate financial aid requests.",
+        "Communicate application decisions and relevant updates.",
+        "Respond to creative service and consultation inquiries.",
+        "Evaluate partnership and collaboration proposals.",
+        "Manage educational activities and organizational programmes.",
+        "Send newsletters, announcements and other communications where you have subscribed or otherwise provided appropriate consent.",
+        "Improve our services and website.",
+        "Protect the organization, applicants and website from misuse.",
+      ] },
+      { t: "p", text: "We do not intentionally use application information for unrelated promotional purposes." },
+    ],
+  },
+  {
+    title: "4. Protection of Documents and Personal Information",
+    blocks: [
+      { t: "p", text: "Documents submitted with financial aid applications and other private submissions are treated as confidential." },
+      { t: "p", text: "Access is restricted to authorized CodeStars administrators who need the information to perform their responsibilities." },
+      { t: "p", text: "We use appropriate technical and organizational safeguards to protect submitted information against unauthorized access, disclosure, alteration or loss." },
+      { t: "p", text: "No online storage or transmission method can guarantee absolute security. However, CodeStars takes reasonable steps to protect the information entrusted to us." },
+    ],
+  },
+  {
+    title: "5. Photographs, Videos and Publicity",
+    blocks: [
+      { t: "p", text: "CodeStars may take photographs or videos during training sessions, meetings, competitions, community activities and organizational events." },
+      { t: "p", text: "We respect the privacy and choices of participants." },
+      { t: "ul", items: [
+        "Participation in a training programme or submission of an application does not automatically grant CodeStars permission to publish your photograph or video.",
+        "Where identifiable photographs or videos are intended for public use, we will seek appropriate permission.",
+        "Permission to participate in a programme and permission to appear in promotional material are separate matters.",
+        "Participants may contact CodeStars to ask about the use of their photographs or videos.",
+        "We will consider reasonable requests to remove or restrict the future use of identifiable photographs, subject to legitimate operational and legal requirements.",
+      ] },
+      { t: "p", text: "For participants under 18, appropriate parent or guardian permission will be obtained where required." },
+    ],
+  },
+  {
+    title: "6. Newsletter and Communications",
+    blocks: [
+      { t: "p", text: "Visitors may voluntarily subscribe to receive CodeStars newsletters, programme announcements, opportunities, organizational updates and other relevant communications." },
+      { t: "p", text: "By subscribing, you consent to receive communications covered by the subscription." },
+      { t: "p", text: "You may unsubscribe at any time through the unsubscribe option provided in our communications or by contacting CodeStars." },
+      { t: "p", text: "Unsubscribing will stop future newsletter communications, although limited records may be retained to respect your preference and maintain appropriate subscription records." },
+      { t: "p", text: "Submitting a training application, financial aid application, partnership inquiry or contact form does not automatically subscribe you to the newsletter." },
+    ],
+  },
+  {
+    title: "7. Sharing of Information",
+    blocks: [
+      { t: "p", text: "CodeStars does not sell personal information." },
+      { t: "p", text: "Personal information is not shared with unrelated organizations for their independent marketing purposes." },
+      { t: "p", text: "Information may be accessed by authorized CodeStars personnel or appropriate service providers where necessary to operate our website, manage applications, maintain secure records or provide requested services." },
+      { t: "p", text: "We may also disclose information where required by applicable law or where necessary to protect legitimate rights and safety." },
+      { t: "sub", text: "Website analytics and technical services" },
+      { t: "p", text: "We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. Our website analytics records pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, clicks and errors. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify you. Detailed data is kept for 90 days and daily summaries for a year. Lovable collects this data for us. Lovable's privacy policy explains how it handles it." },
+      { t: "p", text: "We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you." },
+      { t: "p", text: "Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days." },
+      { t: "p", text: "We load font files from Google Fonts, whose servers receive the technical request needed to deliver those files." },
+    ],
+  },
+  {
+    title: "8. Data Retention",
+    blocks: [
+      { t: "p", text: "CodeStars retains personal information only for as long as reasonably necessary for the purpose for which it was collected, including application administration, organizational records, security and legitimate operational requirements." },
+      { t: "p", text: "When information is no longer required, reasonable steps will be taken to securely delete it or remove identifying details, subject to applicable recordkeeping obligations." },
+    ],
+  },
+  {
+    title: "9. Your Privacy Rights",
+    blocks: [
+      { t: "p", text: "You may contact CodeStars to:" },
+      { t: "ul", items: [
+        "Request information about personal data you have submitted.",
+        "Request correction of inaccurate information.",
+        "Ask questions about how your information is used.",
+        "Request deletion of information where appropriate.",
+        "Withdraw newsletter consent.",
+        "Raise concerns about the use of your photographs or videos.",
+      ] },
+      { t: "p", text: "Some information may need to be retained where there is a legitimate operational or legal reason to do so." },
+    ],
+  },
+  {
+    title: "10. External Websites",
+    blocks: [
+      { t: "p", text: "Our website may contain links to external websites and services." },
+      { t: "p", text: "CodeStars is not responsible for the privacy practices or content of external websites. Visitors should review the privacy policies of those services before submitting personal information to them." },
+    ],
+  },
+  {
+    title: "11. Changes to This Policy",
+    blocks: [
+      { t: "p", text: "CodeStars may update this Privacy Policy when its services, activities or privacy practices change." },
+      { t: "p", text: "The latest version will be published on this page, together with its effective date." },
+    ],
+  },
+  {
+    title: "12. Contact Us",
+    blocks: [
+      { t: "p", text: "For questions, requests or concerns regarding this Privacy Policy, contact:" },
+      { t: "contact", lines: ["CodeStars", `Email: ${ORG.email}`, `Location: ${ORG.location}`] },
+      { t: "p", text: "Our Commitment: Your information deserves responsible handling. We are committed to treating the personal information entrusted to CodeStars with care, respect and appropriate confidentiality." },
+    ],
+  },
 ];
+
+function BlockView({ block }: { block: Block }) {
+  if (block.t === "p") return <p className="mt-3 leading-relaxed text-muted-foreground">{block.text}</p>;
+  if (block.t === "sub") return <h3 className="mt-6 text-base font-medium">{block.text}</h3>;
+  if (block.t === "ul") return (
+    <ul className="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">
+      {block.items.map((item) => <li key={item} className="leading-relaxed">{item}</li>)}
+    </ul>
+  );
+  return (
+    <div className="mt-4 space-y-1 rounded-lg border border-border bg-card p-5 text-sm">
+      {block.lines.map((line) => (
+        <p key={line} className="leading-relaxed">
+          {line.startsWith("Email: ") ? (
+            <>Email: <a className="text-primary underline" href={`mailto:${line.slice(7)}`}>{line.slice(7)}</a></>
+          ) : line}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 function PrivacyPage() {
   return <>
-    <PageHero eyebrow="CodeStars / Legal" title="Privacy Policy" intro="How CodeStars handles information submitted through this website. Last updated: 05 December 2026." />
+    <PageHero eyebrow="CodeStars / Legal" title="Privacy Policy" intro="How CodeStars collects, uses, stores and protects personal information. Effective Date: December 6, 2026." />
     <Section>
       <div className="max-w-3xl space-y-10">
-        {sections.map(([title, body]) => <section key={title}><h2 className="text-2xl font-medium">{title}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{body}</p></section>)}
-        <section><h2 className="text-2xl font-medium">Newsletter subscriptions</h2><p className="mt-3 leading-relaxed text-muted-foreground">Subscription requires a separate email form and explicit consent. Duplicate subscriptions are prevented by keeping one record per normalized email address. You can unsubscribe through the public unsubscribe page. Email distribution is not currently active; no subscription confirmation or newsletter delivery is claimed until a suitable provider is configured.</p></section>
-        <section><h2 className="text-2xl font-medium">Visitor analytics and clicks</h2><p className="mt-3 leading-relaxed text-muted-foreground">We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. Lovable's analytics records pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, clicks and errors. Detailed data is kept for 90 days and daily summaries for a year. Lovable collects this data for us. <a href="https://lovable.dev/privacy" target="_blank" rel="noreferrer" className="text-primary underline">Lovable's privacy policy</a> explains how it handles it.</p><p className="mt-3 leading-relaxed text-muted-foreground">We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify you. Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.</p></section>
-        <section><h2 className="text-2xl font-medium">Other technical services</h2><p className="mt-3 leading-relaxed text-muted-foreground">We load font files from Google Fonts, whose servers receive the technical request needed to deliver those files. Faculty sign-in sessions are kept in the browser so authorized administrators can access the protected dashboard. We do not use advertising pixels on this website. You can contact us at <a className="text-primary underline" href={`mailto:${ORG.email}`}>{ORG.email}</a> about any privacy question.</p></section>
+        {sections.map((section) => (
+          <section key={section.title}>
+            <h2 className="text-2xl font-medium">{section.title}</h2>
+            {section.blocks.map((block, i) => <BlockView key={`${section.title}-${i}`} block={block} />)}
+          </section>
+        ))}
       </div>
     </Section>
   </>;
