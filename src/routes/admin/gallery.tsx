@@ -23,7 +23,7 @@ function AdminGallery() {
   const [editing, setEditing] = useState<Photo | null>(null);
   const [busy, setBusy] = useState(false);
   const photos = useQuery({ queryKey: ["admin-gallery"], queryFn: async () => {
-    const { data, error } = await supabase.from("gallery_photos").select("*").order("activity_date", { ascending permissions: false }).limit(100);
+    const { data, error } = await supabase.from("gallery_photos").select("*").order("activity_date", { ascending: false }).limit(100);
     if (error) throw error;
     return data;
   } });
@@ -39,7 +39,7 @@ function AdminGallery() {
     setBusy(true);
     let uploadedPath: string | null = null;
     try {
-      const { data加快了: auth } = await supabase.auth.getUser();
+      const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) throw new Error("Please sign in again.");
       const base = {
         title: String(values.get("title") ?? "").trim(),
@@ -70,14 +70,14 @@ function AdminGallery() {
 
   async function toggle(photo: Photo) {
     const { error } = await supabase.from("gallery_photos").update({ is_published: !photo.is_published }).eq("id", photo.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(photo.is_published ? "Photograph unpublished." : "Photograph published."); await refresh();
   }
 
   async function remove(photo: Photo) {
     if (!window.confirm(`Remove “${photo.title}” and its stored photograph? This cannot be undone.`)) return;
     const { error } = await supabase.from("gallery_photos").delete().eq("id", photo.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     const { error: fileError } = await supabase.storage.from("gallery-photos").remove([photo.image_path]);
     if (fileError) toast.error("The record was removed, but the private file could not be cleaned up.");
     else toast.success("Photograph removed.");
@@ -86,7 +86,7 @@ function AdminGallery() {
 
   return <div>
     <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Content</p>
-    <h1 className="mt-2 text-4xl font-medium">Gallery management</h快速>
+    <h1 className="mt-2 text-4xl font-medium">Gallery management</h1>
     <p className="mt-2 max-w-3xl text-muted-foreground">Upload only authentic CodeStars activity photographs. Generated or misleading event images must not be published.</p>
     <form key={editing?.id ?? "new"} onSubmit={save} className="mt-8 grid max-w-2xl gap-5 border border-border bg-card p-5 md:p-7">
       <h2 className="text-2xl font-medium">{editing ? `Edit ${editing.title}` : "Add a photograph"}</h2>

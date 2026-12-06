@@ -5,8 +5,8 @@ import { ORG } from "./nav";
 const cols = [
   { title: "Creative", links: [["Services", "/creative/services"], ["Portfolio", "/creative/portfolio"], ["Hire us", "/creative/hire"]] },
   { title: "School", links: [["Programs", "/school/programs"], ["Apply", "/school/apply"], ["Financial aid", "/school/financial-aid"]] },
-  { title: "Impact", links: [["Partners", "/impact/partners"], ["Promotions", "/promotions"], ["Community", "/community"]] },
-  { title: "Organization", links: [["About", "/about"], ["FAQ", "/faq"], ["Contact", "/contact"]] },
+  { title: "Impact", links: [["Partners", "/impact/partners"], ["Promotions", "/promotions"], ["Community", "/community"], ["Gallery", "/gallery"], ["News", "/news"]] },
+  { title: "Organization", links: [["About", "/about"], ["FAQ", "/faq"], ["Contact", "/contact"], ["Privacy", "/privacy"], ["Terms", "/terms"], ["Unsubscribe", "/newsletter/unsubscribe"]] },
 ] as const;
 
 export function Footer() {

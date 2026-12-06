@@ -23,6 +23,9 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminCategoryRouteImport } from './routes/admin/$category'
 import { Route as AdminActivityRouteImport } from './routes/admin/activity'
+import { Route as AdminGalleryRouteImport } from './routes/admin/gallery'
+import { Route as AdminNewsRouteImport } from './routes/admin/news'
+import { Route as AdminNewsletterRouteImport } from './routes/admin/newsletter'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as CreativeIndexRouteImport } from './routes/creative/index'
 import { Route as CreativeHireRouteImport } from './routes/creative/hire'
@@ -106,6 +109,21 @@ const AdminCategoryRoute = AdminCategoryRouteImport.update({
 const AdminActivityRoute = AdminActivityRouteImport.update({
   id: '/activity',
   path: '/activity',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminGalleryRoute = AdminGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminNewsRoute = AdminNewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminNewsletterRoute = AdminNewsletterRouteImport.update({
+  id: '/newsletter',
+  path: '/newsletter',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
@@ -193,6 +211,9 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/admin/$category': typeof AdminCategoryRoute
   '/admin/activity': typeof AdminActivityRoute
+  '/admin/gallery': typeof AdminGalleryRoute
+  '/admin/news': typeof AdminNewsRoute
+  '/admin/newsletter': typeof AdminNewsletterRoute
   '/admin/login': typeof AdminLoginRoute
   '/creative/hire': typeof CreativeHireRoute
   '/creative/portfolio': typeof CreativePortfolioRoute
@@ -222,6 +243,9 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/admin/$category': typeof AdminCategoryRoute
   '/admin/activity': typeof AdminActivityRoute
+  '/admin/gallery': typeof AdminGalleryRoute
+  '/admin/news': typeof AdminNewsRoute
+  '/admin/newsletter': typeof AdminNewsletterRoute
   '/admin/login': typeof AdminLoginRoute
   '/creative/hire': typeof CreativeHireRoute
   '/creative/portfolio': typeof CreativePortfolioRoute
@@ -253,6 +277,9 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/admin/$category': typeof AdminCategoryRoute
   '/admin/activity': typeof AdminActivityRoute
+  '/admin/gallery': typeof AdminGalleryRoute
+  '/admin/news': typeof AdminNewsRoute
+  '/admin/newsletter': typeof AdminNewsletterRoute
   '/admin_/login': typeof AdminLoginRoute
   '/creative/hire': typeof CreativeHireRoute
   '/creative/portfolio': typeof CreativePortfolioRoute
@@ -285,6 +312,9 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin/$category'
     | '/admin/activity'
+    | '/admin/gallery'
+    | '/admin/news'
+    | '/admin/newsletter'
     | '/admin/login'
     | '/creative/hire'
     | '/creative/portfolio'
@@ -314,6 +344,9 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin/$category'
     | '/admin/activity'
+    | '/admin/gallery'
+    | '/admin/news'
+    | '/admin/newsletter'
     | '/admin/login'
     | '/creative/hire'
     | '/creative/portfolio'
@@ -344,6 +377,9 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin/$category'
     | '/admin/activity'
+    | '/admin/gallery'
+    | '/admin/news'
+    | '/admin/newsletter'
     | '/admin_/login'
     | '/creative/hire'
     | '/creative/portfolio'
@@ -489,6 +525,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminActivityRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/gallery': {
+      id: '/admin/gallery'
+      path: '/gallery'
+      fullPath: '/admin/gallery'
+      preLoaderRoute: typeof AdminGalleryRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/news': {
+      id: '/admin/news'
+      path: '/news'
+      fullPath: '/admin/news'
+      preLoaderRoute: typeof AdminNewsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/newsletter': {
+      id: '/admin/newsletter'
+      path: '/newsletter'
+      fullPath: '/admin/newsletter'
+      preLoaderRoute: typeof AdminNewsletterRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin_/login': {
       id: '/admin_/login'
       path: '/admin/login'
@@ -593,12 +650,18 @@ declare module '@tanstack/react-router' {
 interface AdminRouteRouteChildren {
   AdminCategoryRoute: typeof AdminCategoryRoute
   AdminActivityRoute: typeof AdminActivityRoute
+  AdminGalleryRoute: typeof AdminGalleryRoute
+  AdminNewsRoute: typeof AdminNewsRoute
+  AdminNewsletterRoute: typeof AdminNewsletterRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminCategoryRoute: AdminCategoryRoute,
   AdminActivityRoute: AdminActivityRoute,
+  AdminGalleryRoute: AdminGalleryRoute,
+  AdminNewsRoute: AdminNewsRoute,
+  AdminNewsletterRoute: AdminNewsletterRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 

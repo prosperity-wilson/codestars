@@ -65,6 +65,10 @@ function AdminLayout() {
       {CATEGORIES.map((c) => (
         <Link key={c.key} to="/admin/$category" params={{ category: c.key }} activeProps={activeCls} className={linkCls} onClick={() => setOpen(false)}>{c.label}</Link>
       ))}
+      <p className="mt-5 px-3 pb-1 font-mono text-[10px] uppercase tracking-widest text-secondary-foreground/50">Content</p>
+      <Link to="/admin/gallery" activeProps={activeCls} className={linkCls} onClick={() => setOpen(false)}>Gallery</Link>
+      <Link to="/admin/news" activeProps={activeCls} className={linkCls} onClick={() => setOpen(false)}>News</Link>
+      <Link to="/admin/newsletter" activeProps={activeCls} className={linkCls} onClick={() => setOpen(false)}>Newsletter</Link>
       <p className="mt-5 px-3 pb-1 font-mono text-[10px] uppercase tracking-widest text-secondary-foreground/50">Records</p>
       <Link to="/admin/activity" activeProps={activeCls} className={linkCls} onClick={() => setOpen(false)}>Activity log</Link>
       <div className="mt-auto border-t border-secondary-foreground/15 px-3 py-4 text-xs text-secondary-foreground/60">

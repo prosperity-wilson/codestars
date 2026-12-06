@@ -25,6 +25,8 @@ export const NAV = [
     { label: "Submit a promotion", to: "/promotions/submit" },
   ] },
   { label: "Community", to: "/community" },
+  { label: "Gallery", to: "/gallery" },
+  { label: "News", to: "/news" },
   { label: "FAQ", to: "/faq" },
   { label: "Contact", to: "/contact" },
 ] as const;

@@ -86,13 +86,13 @@ function AdminNews() {
 
   async function toggle(article: Article) {
     const { error } = await supabase.from("announcements").update({ is_published: !article.is_published }).eq("id", article.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(article.is_published ? "News unpublished." : "News published."); await refresh();
   }
 
   async function archive(article: Article) {
     const { error } = await supabase.from("announcements").update({ is_published: false, archived_at: new Date().toISOString() }).eq("id", article.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Expired news archived."); await refresh();
   }
 

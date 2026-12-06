@@ -3,7 +3,7 @@ import { PageHero, Section } from "@/components/site/blocks";
 import { ORG } from "@/components/site/nav";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta    : [
+  head: () => ({ meta: [
     { title: "Terms of Use — CodeStars" }, { name: "description", content: "Terms for using the CodeStars website, submitting applications, participating in courses and requesting financial aid." },
     { property: "og:title", content: "Terms of Use — CodeStars" }, { property: "og:description", content: "Terms for using the CodeStars website, submitting applications, participating in courses and requesting financial aid." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
@@ -23,7 +23,7 @@ const sections = [
   ["Contact", `Questions about these terms, a course, cancellation or an application can be sent to ${ORG.email}. These terms do not create a guarantee of admission, financial aid, certification, employment or uninterrupted website availability.`],
 ];
 
-export function TermsPage() {
+function TermsPage() {
   return <>
     <PageHero eyebrow="CodeStars / Legal" title="Terms of Use" intro="Conditions for using CodeStars services and participating in our programs. Last updated: 05 December 2026." />
     <Section><div className="max-w-3xl space-y-10">{sections.map(([title, body]) => <section key={title}><h2 className="text-2xl font-medium">{title}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{body}</p></section>)}</div></Section>
