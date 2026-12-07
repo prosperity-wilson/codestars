@@ -108,7 +108,7 @@ const sections: { title: string; blocks: Block[] }[] = [
       { t: "p", text: "We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. Our website analytics records pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, clicks and errors. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify you. Detailed data is kept for 90 days and daily summaries for a year. Lovable collects this data for us. Lovable's privacy policy explains how it handles it." },
       { t: "p", text: "We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you." },
       { t: "p", text: "Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days." },
-      { t: "p", text: "We load font files from Google Fonts, whose servers receive the technical request needed to deliver those files." },
+      { t: "p", text: "Supabase processes application records, newsletter records, private documents and faculty sign-in information for us. Faculty sign-in sessions are saved in the browser to keep authorized administrators signed in. We load font files from Google Fonts, whose servers receive the technical request needed to deliver those files." },
     ],
   },
   {
@@ -158,7 +158,11 @@ const sections: { title: string; blocks: Block[] }[] = [
 ];
 
 function BlockView({ block }: { block: Block }) {
-  if (block.t === "p") return <p className="mt-3 leading-relaxed text-muted-foreground">{block.text}</p>;
+  if (block.t === "p") {
+    const linkText = "Lovable's privacy policy";
+    const parts = block.text.split(linkText);
+    return <p className="mt-3 leading-relaxed text-muted-foreground">{parts.length === 2 ? <>{parts[0]}<a href="https://lovable.dev/privacy" target="_blank" rel="noreferrer" className="text-primary underline">{linkText}</a>{parts[1]}</> : block.text}</p>;
+  }
   if (block.t === "sub") return <h3 className="mt-6 text-base font-medium">{block.text}</h3>;
   if (block.t === "ul") return (
     <ul className="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">
@@ -166,7 +170,7 @@ function BlockView({ block }: { block: Block }) {
     </ul>
   );
   return (
-    <div className="mt-4 space-y-1 rounded-lg border border-border bg-card p-5 text-sm">
+    <div className="mt-4 space-y-3 text-muted-foreground">
       {block.lines.map((line) => (
         <p key={line} className="leading-relaxed">
           {line.startsWith("Email: ") ? (
@@ -180,7 +184,7 @@ function BlockView({ block }: { block: Block }) {
 
 function PrivacyPage() {
   return <>
-    <PageHero eyebrow="CodeStars / Legal" title="Privacy Policy" intro="How CodeStars collects, uses, stores and protects personal information. Effective Date: December 6, 2026." />
+    <PageHero eyebrow="" title="CODESTARS PRIVACY POLICY" intro="Effective Date: December 6, 2026" />
     <Section>
       <div className="max-w-3xl space-y-10">
         {sections.map((section) => (
